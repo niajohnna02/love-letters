@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Love Letter Maker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Nunito:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Nunito:wght@400;500;600&family=Pinyon+Script&family=Sacramento&display=swap" rel="stylesheet"/>
+
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- replace your current floating-heart divs with these -->
+  <img src="assets/hearts pic copy.png" class="floating-heart" />
+  <img src="assets/hearts pic copy.png" class="floating-heart" />
+  <img src="assets/hearts pic copy.png" class="floating-heart" />
+  <img src="assets/hearts pic copy.png" class="floating-heart" />
+  <img src="assets/hearts pic copy.png" class="floating-heart" />
+  
+
+
+  <main class="app-shell">
+    <!-- diary cover panel -->
+    <section class="diary-cover">
+      <div class="ribbon-corner"></div>
+      <div class="diary-heading">
+        <p class="diary-subtitle">lovergirl stationery</p>
+        <h1 class="diary-title">Love Letter Maker</h1>
+        <p class="diary-year">2025</p>
+      </div>
+
+      <!-- lock decoration -->
+      <div class="diary-lock">
+        <span class="lock-circle"></span>
+        <span class="lock-slot"></span>
+      </div>
+    </section>
+
+    <!-- paper card panel -->
+    <section class="app-card">
+      <p class="subtitle">
+        write your own feelings first, then turn them into a soft love letter — or let the app surprise you 💌
+      </p>
+
+      <section class="form-section">
+        <label for="nameInput">name (optional)</label>
+        <div class="name-row">
+          <input
+            id="nameInput"
+            type="text"
+            maxlength="30"
+            placeholder="Naomi, angel, pretty girl..."
+          />
+          <span class="chip">leave this blank if you want </span>
+        </div>
+
+        <label for="feelingsInput">your thoughts</label>
+        <textarea
+          id="feelingsInput"
+          rows="4"
+          placeholder="write whatever’s sitting in your chest — messy, honest, unedited..."
+        ></textarea>
+
+        <div class="btn-row">
+          <button id="fromThoughtsBtn" class="btn-primary">
+            <span>make this into a love letter</span>
+            <span>♡</span>
+          </button>
+
+          <button id="randomBtn" class="btn-secondary">
+            <span>surprise me</span>
+            <span>♡</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="letter-section">
+        <p class="letter-label">your letter</p>
+        <div id="letterBox" class="letter-box empty">
+          <span id="letterText" class="letter-text">
+            your love letter will appear here, like pretty pink stationery ♡
+          </span>
+        </div>
+        <div class="letter-actions">
+          <button id="copyBtn" class="btn-ghost">
+            <span>♡</span>
+            <span>copy</span>
+          </button>
+          <button id="saveBtn" class="btn-ghost">
+            <span>🗝️</span>
+            <span>save</span>
+          </button>
+          <button id="downloadPdfBtn" class="btn-ghost">
+            <span>↓</span>
+            <span>pdf</span>
+          </button>
+        </div>
+        <p id="statusMsg" class="status-text"></p>
+      </section>
+
+      <!-- saved letters drawer -->
+      <section class="saved-box">
+        <button id="toggleSavedBtn" class="saved-toggle">
+          <span>📦 saved letters box</span>
+          <span class="chevron" id="savedChevron">▾</span>
+        </button>
+        <div id="savedContent" class="saved-content">
+          <p class="saved-empty" id="savedEmptyText">
+            nothing saved yet — once you save a letter, it’ll live here like a tiny keepsake ♡
+          </p>
+          <ul id="savedList" class="saved-list"></ul>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- jsPDF for PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Logic -->
+  <script src="script.js" defer></script>
+</body>
+</html>
